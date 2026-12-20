@@ -15,6 +15,10 @@ double rectanglePerimeter(double a, double b) {
     return 2 * (a + b);
 }
 
+double rectangleDiagonal(double a, double b) {
+    return sqrt(a * a + b * b);
+}
+
 int main() {
     SetConsoleOutputCP(65001);
     SetConsoleCP(65001);
@@ -25,6 +29,7 @@ int main() {
         cout << "\n=== Вариант 1: Прямоугольник ===\n";
         cout << "1 - Площадь прямоугольника\n";
         cout << "2 - Периметр прямоугольника\n";
+        cout << "3 - Диагональ прямоугольника\n";
         cout << "0 - Выход\n";
         cout << "Выберите пункт: ";
         cin >> choice;
@@ -49,6 +54,16 @@ int main() {
             }
             else {
                 cout << "Периметр = " << rectanglePerimeter(a, b) << "\n";
+            }
+            break;
+        case 3:
+            cout << "Введите стороны a и b: ";
+            cin >> a >> b;
+            if (a <= 0 || b <= 0) {
+                cout << "Ошибка: стороны должны быть больше 0\n";
+            }
+            else {
+                cout << "Диагональ = " << rectangleDiagonal(a, b) << "\n";
             }
             break;
 
