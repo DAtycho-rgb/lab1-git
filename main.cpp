@@ -1,3 +1,4 @@
+#pragma execution_character_set("utf-8")
 #include <iostream>
 #include <cmath>
 #include <windows.h>
@@ -5,12 +6,10 @@ using namespace std;
 
 const double PI = 3.14159265358979;
 
-// 1-я функция (уже была на Этапе 1, стр. 9, п. 4)
 double rectangleArea(double a, double b) {
     return a * b;
 }
 
-// 2-я функция (добавляем сейчас на Этапе 2, стр. 10, п. 1)
 double rectanglePerimeter(double a, double b) {
     return 2 * (a + b);
 }
@@ -22,6 +21,7 @@ double rectangleDiagonal(double a, double b) {
 int main() {
     SetConsoleOutputCP(65001);
     SetConsoleCP(65001);
+
     int choice;
     double a, b;
 
@@ -56,6 +56,7 @@ int main() {
                 cout << "Периметр = " << rectanglePerimeter(a, b) << "\n";
             }
             break;
+
         case 3:
             cout << "Введите стороны a и b: ";
             cin >> a >> b;
@@ -77,5 +78,4 @@ int main() {
     } while (choice != 0);
 
     return 0;
-}
 }
