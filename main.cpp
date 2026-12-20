@@ -5,39 +5,62 @@ using namespace std;
 
 const double PI = 3.14159265358979;
 
+// 1-я функция (уже была на Этапе 1, стр. 9, п. 4)
 double rectangleArea(double a, double b) {
     return a * b;
 }
 
+// 2-я функция (добавляем сейчас на Этапе 2, стр. 10, п. 1)
+double rectanglePerimeter(double a, double b) {
+    return 2 * (a + b);
+}
+
 int main() {
+    SetConsoleOutputCP(65001);
+    SetConsoleCP(65001);
     int choice;
     double a, b;
 
     do {
-        cout << "\n=== Variant otveta ===\n";
-        cout << "1 - ploshad prymougolnika\n";
-        cout << "0 - vihod\n";
-        cout << "viberite: ";
+        cout << "\n=== Вариант 1: Прямоугольник ===\n";
+        cout << "1 - Площадь прямоугольника\n";
+        cout << "2 - Периметр прямоугольника\n";
+        cout << "0 - Выход\n";
+        cout << "Выберите пункт: ";
         cin >> choice;
 
         switch (choice) {
         case 1:
-            cout << "vvedite storonu a i b: ";
+            cout << "Введите стороны a и b: ";
             cin >> a >> b;
             if (a <= 0 || b <= 0) {
-                cout << "oshibka storona doljna <0\n";
+                cout << "Ошибка: стороны должны быть больше 0\n";
             }
             else {
-                cout << "ploshad = " << rectangleArea(a, b) << "\n";
+                cout << "Площадь = " << rectangleArea(a, b) << "\n";
             }
             break;
-        case 0:
-            cout << "vihod\n";
+
+        case 2:
+            cout << "Введите стороны a и b: ";
+            cin >> a >> b;
+            if (a <= 0 || b <= 0) {
+                cout << "Ошибка: стороны должны быть больше 0\n";
+            }
+            else {
+                cout << "Периметр = " << rectanglePerimeter(a, b) << "\n";
+            }
             break;
+
+        case 0:
+            cout << "Выход...\n";
+            break;
+
         default:
-            cout << "neverni punkt meny\n";
+            cout << "Неверный пункт меню\n";
         }
     } while (choice != 0);
 
     return 0;
+}
 }
